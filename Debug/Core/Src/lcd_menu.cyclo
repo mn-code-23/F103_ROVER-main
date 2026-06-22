@@ -1,0 +1,17 @@
+../Core/Src/lcd_menu.c:25:9:u8g2_stm32_spi_byte_cb	6
+../Core/Src/lcd_menu.c:58:9:u8g2_stm32_gpio_and_delay_cb	9
+../Core/Src/lcd_menu.c:101:6:LCD_Init	1
+../Core/Src/lcd_menu.c:123:13:draw_header	1
+../Core/Src/lcd_menu.c:144:13:draw_footer	3
+../Core/Src/lcd_menu.c:165:13:draw_field	1
+../Core/Src/lcd_menu.c:175:13:fmt_x10	2
+../Core/Src/lcd_menu.c:187:13:fmt_ux10	1
+../Core/Src/lcd_menu.c:195:20:wind_compass	9
+../Core/Src/lcd_menu.c:221:20:fix_str	6
+../Core/Src/lcd_menu.c:233:13:draw_page_gps	4
+../Core/Src/lcd_menu.c:284:13:draw_page_meteo	1
+../Core/Src/lcd_menu.c:310:13:draw_page_ins	3
+../Core/Src/lcd_menu.c:334:13:draw_page_v21	2
+../Core/Src/lcd_menu.c:364:13:draw_page_tir	1
+../Core/Src/lcd_menu.c:390:13:draw_page_sys	3
+../Core/Src/lcd_menu.c:422:6:LCD_DrawPage	7

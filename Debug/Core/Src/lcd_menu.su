@@ -1,0 +1,17 @@
+../Core/Src/lcd_menu.c:25:9:u8g2_stm32_spi_byte_cb	24	static
+../Core/Src/lcd_menu.c:58:9:u8g2_stm32_gpio_and_delay_cb	32	static,ignoring_inline_asm
+../Core/Src/lcd_menu.c:101:6:LCD_Init	16	static
+../Core/Src/lcd_menu.c:123:13:draw_header	40	static
+../Core/Src/lcd_menu.c:144:13:draw_footer	32	static
+../Core/Src/lcd_menu.c:165:13:draw_field	32	static
+../Core/Src/lcd_menu.c:175:13:fmt_x10	40	static
+../Core/Src/lcd_menu.c:187:13:fmt_ux10	32	static
+../Core/Src/lcd_menu.c:195:20:wind_compass	16	static
+../Core/Src/lcd_menu.c:221:20:fix_str	16	static
+../Core/Src/lcd_menu.c:233:13:draw_page_gps	80	static
+../Core/Src/lcd_menu.c:284:13:draw_page_meteo	56	static
+../Core/Src/lcd_menu.c:310:13:draw_page_ins	40	static
+../Core/Src/lcd_menu.c:334:13:draw_page_v21	40	static
+../Core/Src/lcd_menu.c:364:13:draw_page_tir	40	static
+../Core/Src/lcd_menu.c:390:13:draw_page_sys	72	static
+../Core/Src/lcd_menu.c:422:6:LCD_DrawPage	24	static

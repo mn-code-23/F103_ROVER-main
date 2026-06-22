@@ -1,0 +1,8 @@
+../Core/Src/Max31855.c:13:6:max31855_begin	4	static
+../Core/Src/Max31855.c:19:10:max31855_spiRead32	32	static,ignoring_inline_asm
+../Core/Src/Max31855.c:71:8:max31855_readInternal	24	static
+../Core/Src/Max31855.c:87:8:max31855_readCelsius	24	static
+../Core/Src/Max31855.c:107:9:max31855_readError	8	static
+../Core/Src/Max31855.c:112:8:max31855_readFahrenheit	16	static
+../Core/Src/Max31855.c:121:6:max31855_setFaultChecks	16	static
+../Core/Src/Max31855.c:126:6:max31855_readData	32	static

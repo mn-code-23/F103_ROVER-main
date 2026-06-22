@@ -1,0 +1,6 @@
+../Core/Src/uart_secure_send.c:19:17:crc16	4
+../Core/Src/uart_secure_send.c:31:13:aes128_ctr	3
+../Core/Src/uart_secure_send.c:84:13:hmac_sha256_8	3
+../Core/Src/uart_secure_send.c:113:13:_send	6
+../Core/Src/uart_secure_send.c:181:6:UART_SecureSend	3
+../Core/Src/uart_secure_send.c:188:6:UART_SecureSendBin	1

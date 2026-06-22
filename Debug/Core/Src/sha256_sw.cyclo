@@ -1,0 +1,4 @@
+../Core/Src/sha256_sw.c:44:6:sha256_transform	4
+../Core/Src/sha256_sw.c:85:6:sha256_init	1
+../Core/Src/sha256_sw.c:99:6:sha256_update	3
+../Core/Src/sha256_sw.c:114:6:sha256_final	5

@@ -1,0 +1,11 @@
+../Core/Src/vector21.c:24:6:Vector21_Init	1
+../Core/Src/vector21.c:29:6:Vector21_Poll	6
+../Core/Src/vector21.c:58:13:parse_byte	5
+../Core/Src/vector21.c:82:13:parse_frame	18
+../Core/Src/vector21.c:150:13:finish_burst	9
+../Core/Src/vector21.c:182:13:point_from_current	1
+../Core/Src/vector21.c:194:13:point_to_cart	2
+../Core/Src/vector21.c:214:13:update_pair_calc	5
+../Core/Src/vector21.c:263:13:compute_checksum	3
+../Core/Src/vector21.c:284:16:validate_checksum	3
+../Core/Src/vector21.c:294:16:float_to_x10	3

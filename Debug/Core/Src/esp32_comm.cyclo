@@ -1,0 +1,2 @@
+../Core/Src/esp32_comm.c:11:6:ESP32_Send	5
+../Core/Src/esp32_comm.c:25:6:ESP32_Printf	2

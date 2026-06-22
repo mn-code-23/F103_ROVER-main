@@ -1,0 +1,2 @@
+../Core/Src/app_output.c:10:6:AppOutput_SendTelemetry	288	static
+../Core/Src/app_output.c:100:13:tx_line	16	static

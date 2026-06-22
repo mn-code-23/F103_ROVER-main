@@ -1,0 +1,13 @@
+../Core/Src/weather_station_modbus.c:29:17:modbus_crc16	4
+../Core/Src/weather_station_modbus.c:47:13:rs485_set_tx	3
+../Core/Src/weather_station_modbus.c:57:13:rs485_set_rx	3
+../Core/Src/weather_station_modbus.c:67:13:modbus_clear_rx	4
+../Core/Src/weather_station_modbus.c:82:22:modbus_read_holding_registers	17
+../Core/Src/weather_station_modbus.c:164:13:decode_basic_realtime	1
+../Core/Src/weather_station_modbus.c:180:13:decode_extended_realtime	1
+../Core/Src/weather_station_modbus.c:194:6:WeatherStation_Init	5
+../Core/Src/weather_station_modbus.c:213:15:WeatherStation_ReadRealtime	3
+../Core/Src/weather_station_modbus.c:233:15:WeatherStation_ReadRealtimeExtended	3
+../Core/Src/weather_station_modbus.c:253:15:WeatherStation_ReadRealtimeAndAverage	3
+../Core/Src/weather_station_modbus.c:279:13:WeatherStation_StatusText	10
+../Core/Src/weather_station_modbus.c:305:6:WeatherStation_DebugPrint	3

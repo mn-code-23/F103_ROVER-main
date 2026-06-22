@@ -1,0 +1,8 @@
+../Core/Src/Max31855.c:13:6:max31855_begin	1
+../Core/Src/Max31855.c:19:10:max31855_spiRead32	3
+../Core/Src/Max31855.c:71:8:max31855_readInternal	2
+../Core/Src/Max31855.c:87:8:max31855_readCelsius	3
+../Core/Src/Max31855.c:107:9:max31855_readError	1
+../Core/Src/Max31855.c:112:8:max31855_readFahrenheit	2
+../Core/Src/Max31855.c:121:6:max31855_setFaultChecks	1
+../Core/Src/Max31855.c:126:6:max31855_readData	6

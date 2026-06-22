@@ -1,0 +1,2 @@
+../Core/Src/app_secure_output.c:30:6:AppSecureOutput_Init	1
+../Core/Src/app_secure_output.c:35:6:AppSecureOutput_Send	5

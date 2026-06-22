@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ROVER WS Client</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;margin:12px;color:#222}
+    header{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+    input[type=text]{width:280px;padding:6px}
+    button{padding:6px 10px}
+    .status{padding:6px;border-radius:6px}
+    .connected{background:#dff0d8;color:#27632a}
+    .disconnected{background:#f8d7da;color:#6a1b1b}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .card{border:1px solid #ddd;padding:8px;border-radius:6px;background:#fafafa}
+    pre{height:220px;overflow:auto;margin:0;background:#111;color:#0f0;padding:8px;font-size:13px}
+    .row{display:flex;justify-content:space-between}
+    label.small{font-size:12px;color:#666}
+  </style>
+</head>
+<body>
+  <header>
+    <input id="url" type="text" value="ws://192.168.4.1:3334" />
+    <button id="btn">Connect</button>
+    <div id="stat" class="status disconnected">Déconnecté</div>
+    <label style="margin-left:8px"><input id="autorec" type="checkbox" checked/> Auto-reconnect</label>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="row"><strong>IMU</strong><span class="small" id="imu_time"></span></div>
+      <div id="imu">—</div>
+    </div>
+    <div class="card">
+      <div class="row"><strong>GPS</strong><span class="small" id="gps_time"></span></div>
+      <div id="gps">—</div>
+    </div>
+    <div class="card">
+      <div class="row"><strong>METEO</strong><span class="small" id="meteo_time"></span></div>
+      <div id="meteo">—</div>
+    </div>
+    <div class="card">
+      <div class="row"><strong>VECTOR</strong><span class="small" id="vec_time"></span></div>
+      <div id="vector">—</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:12px">Log brut</h3>
+  <div class="card"><pre id="log"></pre></div>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const stat = document.getElementById('stat');
+    const urlIn = document.getElementById('url');
+    const autoRec = document.getElementById('autorec');
+    const logEl = document.getElementById('log');
+    let ws = null;
+    let reconnectTimer = null;
+
+    function setStatus(connected){
+      stat.textContent = connected? 'Connecté' : 'Déconnecté';
+      stat.className = 'status ' + (connected? 'connected' : 'disconnected');
+      btn.textContent = connected? 'Disconnect' : 'Connect';
+    }
+
+    function appendLog(txt){
+      const t = new Date().toLocaleTimeString();
+      logEl.textContent = `[${t}] ${txt}\n` + logEl.textContent;
+    }
+
+    function parseAndDisplay(line){
+      appendLog(line);
+      if(!line) return;
+      const parts = line.split(',');
+      const tag = parts[0];
+      const t = new Date().toLocaleTimeString();
+      if(tag === 'IMU'){
+        document.getElementById('imu').textContent = `gite: ${parts[1]}°, azimuth: ${parts[2]}°, elevation: ${parts[3]}°`;
+        document.getElementById('imu_time').textContent = t;
+      } else if(tag === 'GPS'){
+        document.getElementById('gps').textContent = `lat: ${parts[1]} lon: ${parts[2]} alt: ${parts[3]} fix:${parts[4]} sats:${parts[5]}`;
+        document.getElementById('gps_time').textContent = t;
+      } else if(tag === 'METEO'){
+        document.getElementById('meteo').textContent = `air: ${parts[1]}°C hum: ${parts[2]}% pres: ${parts[3]} poud: ${parts[4]}°C`;
+        document.getElementById('meteo_time').textContent = t;
+      } else if(tag === 'VECTOR'){
+        document.getElementById('vector').textContent = `az: ${parts[1]} el: ${parts[2]} dist: ${parts[3]} gismt:${parts[4]} deniv:${parts[5]}`;
+        document.getElementById('vec_time').textContent = t;
+      }
+    }
+
+    function connect(){
+      const url = urlIn.value.trim();
+      if(ws){ ws.close(); ws = null; }
+      try{
+        ws = new WebSocket(url);
+      }catch(e){ appendLog('Erreur WS: '+e); return; }
+
+      ws.onopen = ()=>{
+        setStatus(true);
+        appendLog('WebSocket ouvert');
+        if(reconnectTimer){ clearTimeout(reconnectTimer); reconnectTimer=null; }
+      };
+
+      ws.onmessage = (ev)=>{
+        const txt = (typeof ev.data === 'string')? ev.data.trim() : '';
+        parseAndDisplay(txt);
+      };
+
+      ws.onclose = ()=>{
+        setStatus(false);
+        appendLog('WebSocket fermé');
+        ws = null;
+        if(autoRec.checked){
+          reconnectTimer = setTimeout(()=>{ appendLog('Tentative de reconnexion...'); connect(); }, 1500);
+        }
+      };
+
+      ws.onerror = (e)=>{ appendLog('WS error'); };
+    }
+
+    btn.addEventListener('click', ()=>{
+      if(ws) { ws.close(); } else { connect(); }
+    });
+
+    // allow pressing Enter in URL field
+    urlIn.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') connect(); });
+
+    // try to auto-connect once on load
+    window.addEventListener('load', ()=>{ setTimeout(()=>{ connect(); }, 300); });
+  </script>
+</body>
+</html>
